@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salon de Coiffure - ROMA</title>
+    <style>
+        /* --- DESIGN (CSS) --- */
+        :root {
+            --primary-color: #D4B895; /* Bois clair (mobilier) */
+            --wood-light: #D4B895; /* Bois clair (mobilier) */
+            --leather-brown: #593C32; /* Cuir marron (fauteuils) */
+            --floor-gray: #969694; /* Sol gris */
+            --wood-dark: #A8896C; /* Bois foncé (mur du fond) */
+            --dark-bg: var(--wood-dark);
+            --light-bg: #f2ece4; /* Beige plus chaud et naturel */
+            --text-color: var(--leather-brown);
+        }
+
+        /* Utiliser Clarendon Bold si installé localement */
+        @font-face {
+            font-family: 'Clarendon Bold';
+            src: local('Clarendon Bold'), local('Clarendon-Bold');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        body {
+            font-family: 'Clarendon Bold', 'Clarendon', 'Segoe UI', Tahoma, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #faf8f5;
+            /* Texture de fond : lignes courbées discrètes */
+            background-image: 
+                radial-gradient(circle at -10% 20%, transparent 60%, rgba(168, 137, 108, 0.15) 60.05%, transparent 60.1%),
+                radial-gradient(circle at 110% 80%, transparent 55%, rgba(168, 137, 108, 0.15) 55.05%, transparent 55.1%),
+                radial-gradient(circle at 40% -20%, transparent 70%, rgba(168, 137, 108, 0.12) 70.05%, transparent 70.1%);
+            background-attachment: fixed;
+        }
+
+        /* Navigation */
+        header {
+            background: radial-gradient(circle at 50% 0%, #5e4635 0%, #36261b 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            border-bottom: 3px solid var(--primary-color);
+            transition: transform 0.4s ease-in-out;
+        }
+
+        header.hide {
+            transform: translateY(-100%);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-family: 'Clarendon Bold', serif;
+            font-size: 1.6rem;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            border: 2px solid var(--primary-color);
+            padding: 5px 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 4px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            font-family: 'Segoe UI', sans-serif;
+            letter-spacing: 1px;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section (Bannière) */
+        .hero {
+            background-color: var(--wood-dark);
+            background-image: linear-gradient(rgba(168, 137, 108, 0.7), rgba(89, 60, 50, 0.8)), url('images/salon2.png');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        /* Overlay reverse-fade on load (fondu inversé) */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0; /* top:0; right:0; bottom:0; left:0; */
+            background: linear-gradient(rgba(141, 114, 78, 0.95), rgba(124, 83, 67, 0.85));
+            z-index: 1;
+            opacity: 1;
+            animation: overlayFade 1s ease-out 0.15s forwards;
+            pointer-events: none;
+        }
+
+        .hero > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes overlayFade {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+
+        /* Respect user preference for reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            .hero::before { animation: none; opacity: 0; }
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin: 15px 0;
+            font-family: Georgia, 'Garamond', serif;
+            letter-spacing: 0.4px;
+        }
+
+        .btn {
+            background-color: var(--primary-color);
+            color: var(--leather-brown);
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-top: 20px;
+            display: inline-block;
+            transition: background-color 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn:hover {
+            background-color: #c4a47e;
+        }
+
+        /* Sections Générales */
+        section {
+            padding: 60px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+            opacity: 0; /* Masqué par défaut pour éviter le flash avant l'animation */
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--dark-bg);
+            margin-bottom: 40px;
+            font-size: 2rem;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: var(--primary-color);
+            margin: 10px auto 0;
+        }
+
+        /* Design des sections avec fond beige et courbes */
+        #services, #reviews {
+            background-color: var(--light-bg);
+            border-radius: 0 80px 0 80px; /* Courbes asymétriques */
+            box-shadow: 0 10px 30px -10px rgba(89, 60, 50, 0.1); /* Légère ombre */
+        }
+
+        #reviews {
+            border-radius: 80px 0 80px 0; /* Courbes inversées pour le rythme */
+        }
+
+        /* Section Tarifs */
+        .pricing-table {
+            width: 100%;
+            max-width: 600px;
+            border-collapse: collapse;
+            margin: 20px auto 0;
+        }
+
+        .pricing-table tr {
+            transition: background-color 0.3s ease;
+        }
+
+        .pricing-table tr:hover {
+            background-color: rgba(212, 184, 149, 0.25);
+        }
+
+        .pricing-table td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+            transition: padding-left 0.3s ease;
+        }
+
+        .pricing-table tr:hover td:first-child {
+            padding-left: 25px;
+        }
+
+        .price {
+            text-align: right;
+            font-weight: bold;
+            color: var(--dark-bg);
+        }
+
+        /* Section Horaires & Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 480px) {
+            body {
+                padding-top: 140px;
+            }
+
+            header {
+                padding: 0.5rem 0;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+                margin-bottom: 5px;
+            }
+
+            .nav-links {
+                display: flex;
+                flex-direction: column;
+                gap: 2px;
+                width: 100%;
+            }
+
+            .nav-links a {
+                margin-left: 0;
+                font-size: 0.8rem;
+                padding: 3px 3px;
+                text-align: center;
+            }
+
+            .hero {
+                height: 45vh;
+                padding: 15px;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+                margin-bottom: 10px;
+            }
+
+            .hero p {
+                font-size: 1rem;
+                margin: 10px 0;
+            }
+
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.95rem;
+            }
+
+            section {
+                padding: 30px 15px;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+                margin-bottom: 20px;
+            }
+
+            h2::after {
+                width: 40px;
+            }
+
+            #services, #reviews {
+                border-radius: 0 40px 0 40px; /* Courbes réduites sur mobile */
+            }
+            #reviews {
+                border-radius: 40px 0 40px 0;
+            }
+
+            .pricing-table {
+                max-width: 100%;
+                font-size: 0.85rem;
+            }
+
+            .pricing-table td {
+                padding: 8px 5px;
+            }
+
+            .contact-grid {
+                gap: 20px;
+            }
+
+            .contact-grid h3 {
+                font-size: 1rem;
+                margin-bottom: 12px;
+            }
+
+            .contact-grid p {
+                font-size: 0.9rem;
+                margin: 6px 0;
+                line-height: 1.4;
+            }
+
+            .reviews-container {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .review-card {
+                padding: 12px;
+                margin: 0;
+            }
+
+            .review-text {
+                font-size: 0.85rem;
+                margin: 8px 0;
+            }
+
+            .review-author {
+                font-size: 0.9rem;
+            }
+
+            .google-reviews-link {
+                font-size: 0.9rem;
+                padding: 8px 15px;
+            }
+
+            .gps-menu {
+                min-width: 150px;
+            }
+
+            .gps-menu a {
+                padding: 10px 12px;
+                font-size: 0.9rem;
+            }
+
+            footer {
+                font-size: 0.9rem;
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            #about > div {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+        footer {
+            background: radial-gradient(circle at 50% 0%, #4a3b2a 0%, #2b2018 100%);
+            color: white;
+            padding: 20px;
+            margin-top: 50px;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.3);
+            font-family: 'Segoe UI', sans-serif;
+            border-top: 4px solid var(--primary-color);
+            font-size: 0.9rem;
+        }
+
+        .footer-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .footer-section h4 {
+            color: var(--primary-color);
+            font-size: 1rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-section p {
+            margin: 3px 0;
+            opacity: 0.9;
+        }
+
+        .footer-logo {
+            font-family: 'Clarendon Bold', serif;
+            font-size: 1.3rem;
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 10px;
+            border-top: none;
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        /* Section Avis */
+        .reviews-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .review-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(89, 60, 50, 0.1);
+            border-left: 4px solid var(--primary-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 16px rgba(89, 60, 50, 0.15);
+        }
+
+        .review-stars {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .review-text {
+            font-style: italic;
+            color: #666;
+            margin: 10px 0;
+            line-height: 1.5;
+        }
+
+        .review-author {
+            font-weight: bold;
+            color: var(--leather-brown);
+            margin-top: 10px;
+        }
+
+        .google-reviews-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #f3f3f3;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .google-reviews-link:hover {
+            background-color: var(--primary-color);
+            color: var(--leather-brown);
+            border-color: var(--primary-color);
+        }
+
+        /* Social icon (Facebook) */
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.2s ease;
+        }
+
+        .social-link:hover {
+            color: var(--leather-brown);
+        }
+
+        .social-icon {
+            width: 20px;
+            height: 20px;
+            display: inline-block;
+            flex: 0 0 20px;
+        }
+
+        /* GPS Menu Button */
+        .gps-dropdown {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 8px;
+        }
+
+        .gps-menu {
+            position: absolute;
+            background-color: white;
+            min-width: 200px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            z-index: 2000;
+            border-radius: 12px;
+            overflow: hidden;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(-10px);
+            margin-top: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        @media (min-width: 769px) {
+            .gps-dropdown:hover .gps-menu {
+                opacity: 1;
+                visibility: visible;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        .gps-dropdown.active .gps-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .gps-menu a {
+            color: var(--text-color);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            transition: background-color 0.2s;
+            border-bottom: 1px solid #eee;
+            font-weight: 500;
+        }
+
+        .gps-menu a:last-child {
+            border-bottom: none;
+        }
+
+        .gps-menu a:hover {
+            background-color: var(--primary-color);
+            color: var(--leather-brown);
+        }
+
+        /* Animations simples */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideFromLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideFromRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .animate-section {
+            animation: slideDown 0.6s ease-out forwards;
+        }
+
+        .animate-section:nth-of-type(2n) {
+            animation: slideFromLeft 0.6s ease-out forwards;
+        }
+
+        .animate-section:nth-of-type(3n) {
+            animation: slideFromRight 0.6s ease-out forwards;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">ROMA Coiffure</div>
+            <div class="nav-links">
+                <a href="#services">Tarifs</a>
+                <a href="#reviews">Avis</a>
+                <a href="#contact">Contact</a>
+                
+            </div>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h1>Coiffure Roma Tournai</h1>
+        <p>Service convivial, rapide et à un prix défiant toute concurrence.</p>
+        <div class="gps-dropdown">
+            <button class="btn">Nous trouver</button>
+            <div class="gps-menu">
+                <a href="https://www.google.com/maps/place/Coiffure+Roma/@50.610382,3.3779046,2211m/data=!3m1!1e3!4m6!3m5!1s0x47c2e12ab4d182bf:0x6e06ea08b3ba7998!8m2!3d50.6082245!4d3.3880761!16s%2Fg%2F11f5tz3v4y?entry=ttu&g_ep=EgoyMDI1MTIwOS4wIKXMDSoASAFQAw%3D%3D" target="_blank"> Google Maps</a>
+                <a href="https://waze.com/ul?ll=50.6082245,3.3880761&navigate=yes" target="_blank"> Waze</a>
+                <a href="https://maps.apple.com/place?place-id=IB2B63F7506A55490&address=Rue+de+Courtrai+46%2C+7500+Tournai%2C+Belgique&coordinate=50.608145749656174%2C3.388189561665058&name=Coiffure+Roma&_provider=9902" target="_blank"> Apple Plans</a>
+            </div>
+        </div>
+    </div>
+
+    <section id="about">
+        <h2>Le Salon</h2>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; margin-top: 30px;">
+            <div>
+                <img src="images/salon.jpg" alt="Intérieur du salon Roma Coiffure" style="width: 100%; border-radius: 10px; box-shadow: 0 4px 12px rgba(89, 60, 50, 0.15);">
+            </div>
+            <div style="font-size: 1.2rem; line-height: 1.8;">
+                <p>
+                     <strong>Roma Coiffure</strong> est une référence à Tournai depuis plus d'une décennie. Fondé sur des valeurs de convivialité et de savoir-faire, notre salon a su traverser les années en restant fidèle à son esprit d'origine : un lieu où l'on se sent comme à la maison.
+                </p>
+                <p>
+                    Spécialistes de la coupe homme et de l'entretien de la barbe, nous vous accueillons dans un cadre chaleureux et authentique. Que vous soyez un habitué ou un nouveau venu, notre équipe passionnée s'engage à vous offrir un service rapide, soigné et toujours avec le sourire.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2>Nos Prestations</h2>
+        <table class="pricing-table">
+            <tr>
+                <td>Coupe Homme/Garçon</td>
+                <td class="price">15 €</td>
+            </tr>
+            <tr>
+                <td>Coupe + Barbe</td>
+                <td class="price">23 €</td>
+            </tr>
+            <tr>
+                <td>Barbe</td>
+                <td class="price">10 €</td>
+            </tr>
+        </table>
+        <p style="text-align: center; margin-top: 10px;"><strong>Gel et lotion&nbsp;:</strong> fournis gratuitement.</p>
+    </section>
+
+    <section id="contact">
+        <h2>Nous trouver</h2>
+        <div class="contact-grid">
+            <div>
+                <h3>Horaires d'ouverture</h3>
+                
+                <p><strong>Lundi :</strong> 10:00–20:00</p>
+                <p><strong>Mardi :</strong> 10:00–20:00</p>
+                <p><strong>Mercredi :</strong> 10:00–20:00</p>
+                <p><strong>Jeudi :</strong> 10:00–20:00</p>
+                <p><strong>Vendredi :</strong> 10:00–13:00, 15:00–20:00</p>
+                <p><strong>Samedi :</strong> 10:00–19:00</p>
+                <p><strong>Dimanche :</strong> Fermé</p>
+                <p><strong>Jours fériés :</strong> 10:00–18:00</p>
+            </div>
+            <div>
+                <h3>Contact</h3>
+                <p>📍  36 Rue de Courtrai, 7500, Tournai</p>
+                <p>📞 <a href="tel:0123456789" style="color:var(--primary-color); font-size: 1.2rem; font-weight: 600;">0484 215 724</a></p>
+                <p>
+                    <a href="https://www.facebook.com/p/Coiffure-Roma-100064064261292/" target="_blank" class="social-link" aria-label="Facebook ">
+                        <svg class="social-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                            <path fill="Blue" d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 5 3.66 9.13 8.44 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.45h-1.25c-1.23 0-1.61.77-1.61 1.56V12h2.74l-.44 2.89h-2.3v6.99C18.34 21.13 22 17 22 12z"/>
+                        </svg>
+                        <span>Facebook - Roma Coiffure</span>
+                    </a>
+                </p>
+                </div>
+        </div>
+    </section>
+
+    <section id="reviews">
+        <h2>Avis Clients</h2>
+        <div class="reviews-container">
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Je suis un client habituel depuis leur ouverture il y a plus de 10 ans ! Toutes les deux semaines. Un salon convivial avec un personnel très amical. Un salon où ce sent à la maison. Je recommande à 110% !"</p>
+                <p class="review-author">- Dylan V.</p>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Tu es reçu comme chez ta famille, avec des coiffeurs au top à l'écoute, une belle pièce d'attente et une télévision + musique !"</p>
+                <p class="review-author">- Christopher D.</p>
+            </div>
+            <div class="review-card">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-text">"Sans rendez-vous, rapide et efficace ! Je recommande."</p>
+                <p class="review-author">- Francois A.</p>
+            </div>
+        </div>
+        <div style="text-align: center;">
+            <a href="https://search.google.com/local/writereview?placeid=ChIJv4LRtCrhwkcRmHm6swjqBm4" target="_blank" class="google-reviews-link">
+                ⭐ Laisser un avis 
+            </a>
+        </div>
+    </section>
+
+    
+    <footer>
+        <div class="footer-bottom">
+            <p>&copy; <span id="year"></span> Roma Coiffure. Tous droits réservés.</p>
+            <p style="margin-top: 5px;">
+                Site réalisé par <strong>Nexus</strong>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Simple animation au défilement
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                const position = section.getBoundingClientRect();
+                if (position.top < window.innerHeight * 0.8 && !section.classList.contains('animate-section')) {
+                    section.classList.add('animate-section');
+                }
+            });
+        });
+
+        // Animer les sections au chargement initial
+        window.dispatchEvent(new Event('scroll'));
+
+        // Gestion du header hide/show au scroll
+        const header = document.querySelector('header');
+        let lastScrollTop = 0;
+
+        window.addEventListener('scroll', function() {
+            const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+            const docHeight = document.documentElement.scrollHeight;
+            const quarterHeight = docHeight / 4;
+            
+            if (currentScroll > lastScrollTop && currentScroll > 100) {
+                // Scroll vers le bas
+                header.classList.add('hide');
+            } else if (currentScroll < lastScrollTop && currentScroll < quarterHeight) {
+                // Scroll vers le haut, réapparaît dans le 1/4 supérieur de la page
+                header.classList.remove('hide');
+            }
+            lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
+        });
+
+        // Gestion du GPS dropdown au clic sur mobile
+        const gpsDropdown = document.querySelector('.gps-dropdown');
+        const gpsButton = document.querySelector('.gps-dropdown button');
+
+        gpsButton.addEventListener('click', function(e) {
+            e.stopPropagation();
+            gpsDropdown.classList.toggle('active');
+        });
+
+        // Fermer le menu au clic sur un lien
+        document.querySelectorAll('.gps-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                gpsDropdown.classList.remove('active');
+            });
+        });
+
+        // Fermer le menu au clic en dehors
+        document.addEventListener('click', function(e) {
+            if (!gpsDropdown.contains(e.target)) {
+                gpsDropdown.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
